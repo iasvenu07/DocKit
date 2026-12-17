@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS jobs (
+ id VARCHAR(32) PRIMARY KEY,
+ tool VARCHAR(32) NOT NULL,
+ status VARCHAR(32) NOT NULL,
+ created BIGINT NOT NULL,
+ updated BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jobs_created ON jobs(created);

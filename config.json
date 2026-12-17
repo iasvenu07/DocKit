@@ -1,0 +1,791 @@
+{
+  "limits": {
+    "fileMB": 50,
+    "jobMB": 100,
+    "pages": 500,
+    "pixels": 32000000,
+    "decodedMB": 256,
+    "outputMB": 250,
+    "ttl": 3600,
+    "cleanupInterval": 30,
+    "timeout": 180,
+    "uploadTimeout": 180,
+    "requests": 180,
+    "submissions": 10,
+    "window": 60,
+    "clamav": false,
+    "entries": 3000,
+    "archiveRatio": 250,
+    "rows": 100000,
+    "columns": 1024,
+    "cells": 1000000,
+    "sheets": 100,
+    "cellChars": 32767,
+    "textChars": 5000000,
+    "engineSeconds": 100,
+    "engineMemoryMB": 2048,
+    "ocrDpi": 200,
+    "engineInputMB": 128,
+    "passwordBytes": 127,
+    "privateProcesses": 2,
+    "privateMemoryMB": 768,
+    "redactionDpi": 180,
+    "compareDpi": 96,
+    "regions": 80,
+    "signaturePixels": 1600000,
+    "pagePoints": 14400,
+    "compareWidth": 1100,
+    "compareHeight": 1500,
+    "aiSeconds": 100,
+    "aiResponseBytes": 1000000,
+    "aiSubmissions": 4
+  },
+  "tools": [
+    {
+      "id": "merge",
+      "name": "Merge PDF",
+      "category": "Organize PDF",
+      "accept": "pdf",
+      "min": 2,
+      "max": 20,
+      "description": "Combine documents in the order you choose.",
+      "options": {},
+      "output": "pdf"
+    },
+    {
+      "id": "split",
+      "name": "Split PDF",
+      "category": "Organize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Save each page as a separate PDF.",
+      "options": {},
+      "output": "zip"
+    },
+    {
+      "id": "compress",
+      "name": "Compress PDF",
+      "category": "Optimize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Reduce file size with lossless compression.",
+      "options": {},
+      "output": "pdf"
+    },
+    {
+      "id": "jpg-pdf",
+      "name": "JPG to PDF",
+      "category": "Convert to PDF",
+      "accept": "jpg",
+      "min": 1,
+      "max": 30,
+      "description": "Turn photos into a single document.",
+      "options": {},
+      "output": "pdf"
+    },
+    {
+      "id": "pdf-jpg",
+      "name": "PDF to JPG",
+      "category": "Convert from PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Export every page as a JPG image.",
+      "options": {
+        "dpi": [
+          144,
+          96,
+          200
+        ],
+        "quality": [
+          85,
+          70,
+          95
+        ]
+      },
+      "output": "zip"
+    },
+    {
+      "id": "remove",
+      "name": "Remove pages",
+      "category": "Organize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Delete selected pages and keep the rest.",
+      "options": {
+        "pages": {
+          "type": "text",
+          "label": "Pages, e.g. 3, 1-2",
+          "default": "",
+          "max": 2500
+        }
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "extract",
+      "name": "Extract pages",
+      "category": "Organize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Save selected pages as a single PDF in the order entered.",
+      "options": {
+        "pages": {
+          "type": "text",
+          "label": "Pages, e.g. 3, 1-2",
+          "default": "",
+          "max": 2500
+        }
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "reorder",
+      "name": "Reorder pages",
+      "category": "Organize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "List every page exactly once in the new order.",
+      "options": {
+        "pages": {
+          "type": "text",
+          "label": "Pages, e.g. 3, 1-2",
+          "default": "",
+          "max": 2500
+        }
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "scan",
+      "name": "Scan to PDF",
+      "category": "Organize PDF",
+      "accept": "image",
+      "min": 1,
+      "max": 30,
+      "description": "Combine JPG and PNG scans in order. Transparent areas become white.",
+      "options": {},
+      "output": "pdf"
+    },
+    {
+      "id": "repair",
+      "name": "Repair PDF",
+      "category": "Optimize PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Try to recover a damaged PDF and rebuild its cross-reference table.",
+      "options": {},
+      "output": "pdf"
+    },
+    {
+      "id": "rotate",
+      "name": "Rotate PDF",
+      "category": "Edit PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Rotate all pages clockwise.",
+      "options": {
+        "clockwise": [
+          90,
+          180,
+          270
+        ]
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "numbers",
+      "name": "Add page numbers",
+      "category": "Edit PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Number every page along the bottom edge.",
+      "options": {
+        "start": {
+          "type": "number",
+          "label": "Start at",
+          "default": 1,
+          "min": 1,
+          "max": 999999
+        },
+        "position": [
+          "Center",
+          "Left",
+          "Right"
+        ]
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "watermark",
+      "name": "Add watermark",
+      "category": "Edit PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 2,
+      "description": "Choose a PDF first. Add a JPG or PNG as a second file to replace the text.",
+      "options": {
+        "text": {
+          "type": "text",
+          "label": "Text (Latin characters)",
+          "default": "DRAFT",
+          "max": 80
+        },
+        "opacity": {
+          "type": "number",
+          "label": "Opacity (%)",
+          "default": 30,
+          "min": 1,
+          "max": 100
+        }
+      },
+      "output": "pdf",
+      "second": "image"
+    },
+    {
+      "id": "crop",
+      "name": "Crop PDF",
+      "category": "Edit PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Trim the visible margins on every page. Hidden content remains in the PDF.",
+      "options": {
+        "left": {
+          "type": "number",
+          "label": "Left (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "top": {
+          "type": "number",
+          "label": "Top (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "right": {
+          "type": "number",
+          "label": "Right (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "bottom": {
+          "type": "number",
+          "label": "Bottom (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        }
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "metadata",
+      "name": "Edit metadata",
+      "category": "Edit PDF",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "description": "Replace title, author, subject and keywords. Blank fields clear those values.",
+      "options": {
+        "title": {
+          "type": "text",
+          "label": "Title",
+          "default": "",
+          "max": 200
+        },
+        "author": {
+          "type": "text",
+          "label": "Author",
+          "default": "",
+          "max": 200
+        },
+        "subject": {
+          "type": "text",
+          "label": "Subject",
+          "default": "",
+          "max": 200
+        },
+        "keywords": {
+          "type": "text",
+          "label": "Keywords",
+          "default": "",
+          "max": 200
+        }
+      },
+      "output": "pdf"
+    },
+    {
+      "id": "compress-image",
+      "name": "Compress image",
+      "category": "Image tools",
+      "accept": "image",
+      "min": 1,
+      "max": 1,
+      "description": "Optimize PNG losslessly or set JPG quality. Keep the original if smaller.",
+      "options": {
+        "quality": {
+          "type": "number",
+          "label": "JPG quality",
+          "default": 80,
+          "min": 1,
+          "max": 95
+        }
+      },
+      "output": "source"
+    },
+    {
+      "id": "resize-image",
+      "name": "Resize image",
+      "category": "Image tools",
+      "accept": "image",
+      "min": 1,
+      "max": 1,
+      "description": "Enter pixel dimensions. Set one value to zero to preserve proportions.",
+      "options": {
+        "width": {
+          "type": "number",
+          "label": "Width (px)",
+          "default": 1200,
+          "min": 0,
+          "max": 32000
+        },
+        "height": {
+          "type": "number",
+          "label": "Height (px)",
+          "default": 0,
+          "min": 0,
+          "max": 32000
+        }
+      },
+      "output": "source"
+    },
+    {
+      "id": "crop-image",
+      "name": "Crop image",
+      "category": "Image tools",
+      "accept": "image",
+      "min": 1,
+      "max": 1,
+      "description": "Trim a percentage from each edge.",
+      "options": {
+        "left": {
+          "type": "number",
+          "label": "Left (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "top": {
+          "type": "number",
+          "label": "Top (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "right": {
+          "type": "number",
+          "label": "Right (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        },
+        "bottom": {
+          "type": "number",
+          "label": "Bottom (%)",
+          "default": 5,
+          "min": 0,
+          "max": 99
+        }
+      },
+      "output": "source"
+    },
+    {
+      "id": "rotate-image",
+      "name": "Rotate image",
+      "category": "Image tools",
+      "accept": "image",
+      "min": 1,
+      "max": 1,
+      "description": "Rotate a JPG or PNG clockwise.",
+      "options": {
+        "clockwise": [
+          90,
+          180,
+          270
+        ]
+      },
+      "output": "source"
+    },
+    {
+      "id": "jpg-png",
+      "name": "JPG to PNG",
+      "category": "Image tools",
+      "accept": "jpg",
+      "min": 1,
+      "max": 1,
+      "description": "Convert a JPEG photo to a PNG image.",
+      "options": {},
+      "output": "png"
+    },
+    {
+      "id": "png-jpg",
+      "name": "PNG to JPG",
+      "category": "Image tools",
+      "accept": "png",
+      "min": 1,
+      "max": 1,
+      "description": "Convert PNG to JPEG on a white background.",
+      "options": {
+        "quality": {
+          "type": "number",
+          "label": "Quality",
+          "default": 90,
+          "min": 1,
+          "max": 95
+        }
+      },
+      "output": "jpg"
+    },
+    {
+      "id": "strip-exif",
+      "name": "Strip EXIF",
+      "category": "Image tools",
+      "accept": "image",
+      "min": 1,
+      "max": 1,
+      "description": "Apply orientation and remove embedded metadata from a JPG or PNG.",
+      "options": {},
+      "output": "source"
+    },
+    {
+      "id": "ocr",
+      "name": "OCR PDF",
+      "category": "Optimize PDF",
+      "accept": "pdf",
+      "output": "pdf",
+      "description": "Make English scans searchable. Pages are rendered again with an invisible text layer.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "docx-pdf",
+      "name": "Word to PDF",
+      "category": "Convert to PDF",
+      "accept": "docx",
+      "output": "pdf",
+      "description": "Export a DOCX document using LibreOffice.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "pdf-docx",
+      "name": "PDF to Word",
+      "category": "Convert from PDF",
+      "accept": "pdf",
+      "output": "docx",
+      "description": "Extract editable paragraphs. Pages without text become images.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "pptx-pdf",
+      "name": "PowerPoint to PDF",
+      "category": "Convert to PDF",
+      "accept": "pptx",
+      "output": "pdf",
+      "description": "Export a PPTX document using LibreOffice.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "pdf-pptx",
+      "name": "PDF to PowerPoint",
+      "category": "Convert from PDF",
+      "accept": "pdf",
+      "output": "pptx",
+      "description": "Turn each page into a full-slide image. Text stays part of the image.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "xlsx-pdf",
+      "name": "Excel to PDF",
+      "category": "Convert to PDF",
+      "accept": "xlsx",
+      "output": "pdf",
+      "description": "Export a XLSX document using LibreOffice.",
+      "options": {},
+      "min": 1,
+      "max": 1,
+      "also": [
+        "Excel tools"
+      ]
+    },
+    {
+      "id": "pdf-xlsx",
+      "name": "PDF to Excel",
+      "category": "Convert from PDF",
+      "accept": "pdf",
+      "output": "xlsx",
+      "description": "Extract text into rows and columns, one sheet per page. Run OCR first for scans.",
+      "options": {},
+      "min": 1,
+      "max": 1,
+      "also": [
+        "Excel tools"
+      ]
+    },
+    {
+      "id": "html-pdf",
+      "name": "HTML to PDF",
+      "category": "Convert to PDF",
+      "accept": "html",
+      "output": "pdf",
+      "description": "Convert a local UTF-8 HTML file. Basic formatting only, without scripts or linked resources.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "pdf-a",
+      "name": "PDF to PDF/A",
+      "category": "Convert from PDF",
+      "accept": "pdf",
+      "output": "pdf",
+      "description": "Export PDF/A-2b using LibreOffice Draw. Review layout before archiving.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "csv-xlsx",
+      "name": "CSV to Excel",
+      "category": "Excel tools",
+      "accept": "csv",
+      "output": "xlsx",
+      "description": "Import comma-separated UTF-8 data as text to preserve leading zeros.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "xlsx-csv",
+      "name": "Excel to CSV",
+      "category": "Excel tools",
+      "accept": "xlsx",
+      "output": "csv",
+      "description": "Export one sheet as UTF-8 CSV. Sheet numbers start at 1.",
+      "options": {
+        "sheet": {
+          "label": "Sheet number",
+          "type": "number",
+          "default": 1,
+          "min": 1,
+          "max": 100
+        }
+      },
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "merge-xlsx",
+      "name": "Merge workbooks",
+      "category": "Excel tools",
+      "accept": "xlsx",
+      "output": "xlsx",
+      "description": "Collect sheets in upload order. Values only, with unique sheet names.",
+      "options": {},
+      "min": 2,
+      "max": 10
+    },
+    {
+      "id": "split-xlsx",
+      "name": "Split sheets",
+      "category": "Excel tools",
+      "accept": "xlsx",
+      "output": "zip",
+      "description": "Download each sheet as a separate values-only workbook in a ZIP.",
+      "options": {},
+      "min": 1,
+      "max": 1
+    },
+    {
+      "id": "protect",
+      "name": "Protect PDF",
+      "description": "Require a password to open this PDF. Keep it safe, as DocKit cannot recover it.",
+      "category": "PDF Security",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "pdf",
+      "options": {},
+      "editor": "password"
+    },
+    {
+      "id": "unlock",
+      "name": "Unlock PDF",
+      "description": "Enter the current password to save an unencrypted copy.",
+      "category": "PDF Security",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "pdf",
+      "options": {},
+      "editor": "password"
+    },
+    {
+      "id": "redact",
+      "name": "Redact PDF",
+      "description": "Mark sensitive areas. The result is a new image-only PDF without the original text, links or metadata.",
+      "category": "PDF Security",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "pdf",
+      "options": {
+        "regions": {
+          "type": "rectangles",
+          "label": "Page regions",
+          "unit": "basis points"
+        }
+      },
+      "editor": "regions"
+    },
+    {
+      "id": "compare",
+      "name": "Compare PDFs",
+      "description": "Add the original first, then the revision. Download a side-by-side report with visible changes highlighted.",
+      "category": "PDF Security",
+      "accept": "pdf",
+      "min": 2,
+      "max": 2,
+      "output": "pdf",
+      "options": {}
+    },
+    {
+      "id": "sign",
+      "name": "Sign PDF",
+      "description": "Type or draw a signature and place it on a page. This adds a visible mark without a digital certificate.",
+      "category": "PDF Security",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "pdf",
+      "options": {
+        "regions": {
+          "type": "rectangles",
+          "label": "Page regions",
+          "unit": "basis points"
+        }
+      },
+      "editor": "signature",
+      "attachment": "png"
+    },
+    {
+      "id": "summarize",
+      "name": "Summarize PDF",
+      "description": "Get the main points and page references from your document.",
+      "category": "PDF Intelligence",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "txt",
+      "editor": "ai",
+      "options": {
+        "detail": [
+          "Brief",
+          "Detailed"
+        ]
+      },
+      "maxChars": 60000,
+      "maxTokens": 3000
+    },
+    {
+      "id": "translate",
+      "name": "Translate PDF",
+      "description": "Translate extracted text and keep page labels.",
+      "category": "PDF Intelligence",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "txt",
+      "editor": "ai",
+      "options": {
+        "language": [
+          "Spanish",
+          "English",
+          "Hindi",
+          "French",
+          "Arabic",
+          "Bengali",
+          "Chinese (Simplified)",
+          "Chinese (Traditional)",
+          "Dutch",
+          "German",
+          "Greek",
+          "Gujarati",
+          "Hebrew",
+          "Indonesian",
+          "Italian",
+          "Japanese",
+          "Kannada",
+          "Korean",
+          "Malayalam",
+          "Marathi",
+          "Polish",
+          "Portuguese",
+          "Punjabi",
+          "Russian",
+          "Swedish",
+          "Tamil",
+          "Telugu",
+          "Thai",
+          "Turkish",
+          "Ukrainian",
+          "Urdu",
+          "Vietnamese"
+        ]
+      },
+      "maxChars": 12000,
+      "maxTokens": 20000
+    },
+    {
+      "id": "ask",
+      "name": "Ask a PDF",
+      "description": "Ask a question and get an answer with page references.",
+      "category": "PDF Intelligence",
+      "accept": "pdf",
+      "min": 1,
+      "max": 1,
+      "output": "txt",
+      "editor": "ai",
+      "options": {
+        "question": {
+          "type": "text",
+          "label": "Your question",
+          "default": "",
+          "max": 500
+        }
+      },
+      "maxChars": 60000,
+      "maxTokens": 3000
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dockit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vite build",
+    "dev": "vite",
+    "lint": "eslint src",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "lucide-react": "0.577.0",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.1",
+    "@playwright/test": "1.58.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.3",
+    "pdf-lib": "1.17.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1",
+    "vite": "7.3.2"
+  }
+}

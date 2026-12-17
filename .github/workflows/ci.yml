@@ -1,0 +1,39 @@
+name: DocKit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_PASSWORD: ephemeral_ci_only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22.22.0'}
+      - run: make setup
+      - run: make lint
+      - run: make test
+      - name: Allow all browser fixtures in one rate window on this ephemeral runner
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('config.json'); c=json.loads(p.read_text()); c['limits']['submissions']=30; p.write_text(json.dumps(c))"
+      - name: Exercise AI workflows with offline responses
+        env:
+          ORIGIN: http://127.0.0.1:8081
+          BASE_URL: http://127.0.0.1:8081
+          DOCKIT_FIXTURE: "1"
+        run: |
+          npm --prefix web run build
+          python -m tests.browser_server &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 1 -fsS "$BASE_URL/health"
+          cd web && npm run e2e -- phase5.spec.ts
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T worker python - < tests/native_smoke.py
+      - run: docker compose exec -T worker python - < tests/benchmark.py
+      - run: cd web && npm run e2e
+      - if: always()
+        run: docker compose down -v

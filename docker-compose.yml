@@ -1,0 +1,112 @@
+x-runtime: &runtime
+  environment: &app_env
+    DATABASE_URL: postgresql+psycopg://dockit:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db/dockit
+    REDIS_URL: redis://redis:6379/0
+    ORIGIN: ${ORIGIN:-http://localhost:8080}
+  networks: [back]
+  volumes: [jobs:/jobs]
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:17.9-alpine
+    networks: [back]
+    environment:
+      POSTGRES_USER: dockit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dockit"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4.8-alpine
+    networks: [back]
+    command: ["redis-server","--save","","--appendonly","no"]
+  api:
+    <<: *runtime
+    environment:
+      <<: *app_env
+      AI_CONFIGURED: "${OPENAI_API_KEY:+yes}"
+    build: {context: ., dockerfile: Dockerfile.api}
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  converter:
+    build: {context: ., dockerfile: Dockerfile.converter}
+    network_mode: none
+    user: "10001:10001"
+    read_only: true
+    tmpfs: ["/tmp:size=768m,mode=1777,nosuid,nodev,noexec"]
+    volumes: [bridge:/bridge]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1536m
+    cpus: 2
+    pids_limit: 96
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "test", "-S", "/bridge/convert.sock"]
+      interval: 3s
+      retries: 20
+  intelligence:
+    build: {context: ., dockerfile: Dockerfile.api}
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-5.4-mini-2026-03-17}"
+      JOB_ROOT: /tmp/data
+    command: ["uvicorn","app.workers.ai:app","--uds","/ai/model.sock","--no-access-log","--no-proxy-headers"]
+    networks: [outbound]
+    volumes: [ai:/ai]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 384m
+    pids_limit: 32
+    healthcheck:
+      test: ["CMD","test","-S","/ai/model.sock"]
+      interval: 3s
+      retries: 20
+  worker:
+    <<: *runtime
+    volumes: [jobs:/jobs,bridge:/bridge:ro,ai:/ai:ro]
+    build: {context: ., dockerfile: Dockerfile.worker}
+    depends_on:
+      api: {condition: service_healthy}
+      converter: {condition: service_healthy}
+      intelligence: {condition: service_healthy}
+    cpus: 2
+    mem_limit: 1g
+    pids_limit: 64
+  cleanup:
+    <<: *runtime
+    build: {context: ., dockerfile: Dockerfile.worker}
+    command: ["python","-m","app.workers.cleanup"]
+    depends_on:
+      api: {condition: service_healthy}
+  app:
+    build: ./web
+    networks: [front,back]
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      api: {condition: service_healthy}
+networks:
+  back: {internal: true}
+  front: {}
+  outbound: {}
+volumes:
+  jobs: {}
+  bridge: {}
+  ai: {}
+  db: {}
