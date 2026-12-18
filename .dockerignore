@@ -1,6 +1,0 @@
-*
-!app
-!config.json
-!migrations
-!requirements.txt
-**/__pycache__

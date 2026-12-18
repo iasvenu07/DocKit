@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: dockit-iasvenu07
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile.free
-    healthCheckPath: /health
-    autoDeploy: false
