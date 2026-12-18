@@ -1,8 +1,18 @@
 # DocKit
 
-**[Installation and setup](INSTALL.md)** | [Tool catalog](#available-tools) | [API](#api) | [Testing](TESTING.md)
+**[Installation and setup](INSTALL.md)** | [UI/UX case study](#uiux-case-study) | [Tool catalog](#available-tools) | [API](#api) | [Testing](TESTING.md)
 
 A React and FastAPI workbench for 43 PDF, Office, image and spreadsheet tools. No user accounts, payments or premium tiers. Forty tools run locally. The three optional PDF Intelligence tools send extracted text and request settings to OpenAI with your consent. Review build for local use. Do not expose it directly to the internet.
+
+## UI/UX case study
+
+Follow a mobile user from searching for Merge PDF to arranging three files and downloading one document. The case study also shows how DocKit handles a password mismatch and asks for consent before sending text to OpenAI.
+
+[View the full-resolution image](docs/design/DocKit-Design.png) · [Download the interactive HTML](docs/design/DocKit-Design.html?raw=1)
+
+Open the downloaded HTML in a browser to switch between light and dark desktop previews. The walkthrough uses sample documents and a simulated job response.
+
+[![DocKit desktop workspace, four mobile merge steps, password validation, AI consent and interface colors](docs/design/DocKit-Design.png)](docs/design/DocKit-Design.png)
 
 ## Run
 
@@ -265,6 +275,10 @@ DocKit/
 │   ├── options.py
 │   ├── routes.py
 │   └── state.py
+├── docs/
+│   └── design/
+│       ├── DocKit-Design.html
+│       └── DocKit-Design.png
 ├── migrations/
 │   └── 001.sql
 ├── tests/
