@@ -1,0 +1,12 @@
+*
+!app
+!config.json
+!migrations
+!requirements.txt
+!web
+web/node_modules
+web/dist
+**/.env*
+**/__pycache__
+web/test-results
+web/playwright-report
