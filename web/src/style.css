@@ -2,14 +2,15 @@
   box-sizing: border-box;
 }
 #root > div {
-  --paper: #fff;
-  --bg: #f7f8fc;
-  --ink: #19233d;
-  --muted: #59667d;
-  --line: #dde2ed;
-  --accent: #5144d8;
-  --soft: #eeedff;
-  --border: #b3b5e4;
+  --paper: #fffefa;
+  --marker: #ac4926;
+  --bg: #f6f3eb;
+  --ink: #192f29;
+  --muted: #52625b;
+  --line: #d8d9ce;
+  --accent: #075746;
+  --soft: #dcece2;
+  --border: #869e91;
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
@@ -20,14 +21,15 @@
 }
 #root > .dark {
   color-scheme: dark;
-  --paper: #1b2134;
-  --bg: #111625;
-  --ink: #f5f5ff;
-  --muted: #b9c2dc;
-  --line: #303a52;
-  --soft: #302e59;
-  --accent: #b4abff;
-  --border: #646290;
+  --paper: #1c2b27;
+  --marker: #ffad79;
+  --bg: #111d1a;
+  --ink: #faf4e6;
+  --muted: #b9cbc0;
+  --line: #374d44;
+  --soft: #243f35;
+  --accent: #9edfc3;
+  --border: #75988a;
 }
 .wrap {
   width: min(1100px, 92%);
@@ -59,9 +61,10 @@ strong {
   letter-spacing: -1px;
 }
 strong span {
+  box-shadow: 3px 3px 0 var(--marker);
   display: grid;
   place-items: center;
-  background: #594be2;
+  background: #115f4c;
   color: white;
   width: 37px;
   height: 37px;
@@ -113,7 +116,7 @@ section {
   margin-bottom: 28px;
 }
 h2 {
-  color: var(--muted);
+  color: var(--marker);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1.5px;
@@ -130,6 +133,7 @@ nav svg:last-child:not(:first-child) {
   margin-left: auto;
 }
 nav [aria-current] {
+  box-shadow: inset 3px 0 var(--marker);
   background: var(--soft);
   color: var(--accent);
 }
@@ -174,11 +178,11 @@ p {
   position: relative;
   width: 108px;
   height: 74px;
-  background: #ed913e;
+  background: #ae502e;
   border-radius: 9px;
   transform: rotate(-7deg);
   margin: 30px 0 14px;
-  box-shadow: 0 14px 24px #df8f331f;
+  box-shadow: 0 14px 24px #76331d24;
 }
 .folder:before,
 .folder:after,
@@ -193,7 +197,7 @@ p {
   height: 20px;
   left: 0;
   top: -10px;
-  background: #ed913e;
+  background: #ae502e;
 }
 .folder i,
 .folder b {
@@ -201,24 +205,24 @@ p {
   height: 75px;
   top: -20px;
   left: 22px;
-  background: #d6d2ff;
+  background: #b8d4c4;
   transform: rotate(-8deg);
 }
 .folder b {
   background: #fff;
-  box-shadow: 0 0 0 2px #e2e0fb;
+  box-shadow: 0 0 0 2px #e3e7de;
   transform: rotate(17deg);
   top: -25px;
   left: 36px;
-  color: #594be2;
+  color: #115f4c;
   font-size: 13px;
   padding-top: 9px;
 }
 .folder:after {
   inset: 15px -4px 0 4px;
-  background: linear-gradient(#ffcd70, #ffab47);
+  background: linear-gradient(#f5aa69, #e67b47);
   transform: skew(-9deg);
-  border-top: 2px solid #ffdf95;
+  border-top: 2px solid #ffcb92;
 }
 .drop-title {
   font-weight: 700;
@@ -226,7 +230,8 @@ p {
   letter-spacing: -0.6px;
 }
 .primary {
-  background: #5547d8;
+  background: #10634e;
+  border: 1px solid #438975;
   color: white;
   border-radius: 11px;
   font-weight: 600;
@@ -234,10 +239,10 @@ p {
   padding: 14px 30px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 8px #4231cf22;
+  box-shadow: 0 4px 8px #0b392623;
 }
 .primary:hover {
-  background: #4434bf;
+  background: #084b3b;
 }
 .primary:focus-within,
 :focus-visible {
@@ -470,7 +475,7 @@ body {
   width: 100%;
   max-width: 570px;
   margin: 14px auto;
-  box-shadow: 0 2px 14px #17234124;
+  box-shadow: 0 2px 14px #122e2324;
   outline: 1px solid var(--line);
 }
 .sheet canvas {
@@ -559,10 +564,10 @@ dialog {
   border-radius: 16px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 20px 60px #101d4433;
+  box-shadow: 0 20px 60px #122e2333;
 }
 dialog::backdrop {
-  background: #10162880;
+  background: #071b1680;
 }
 .finder {
   padding: 16px;
@@ -667,7 +672,7 @@ dialog::backdrop {
 .actions input:not([type="checkbox"]),
 .actions select,
 .mobile-tools {
-  border-color: #8386a5;
+  border-color: #74897d;
 }
 nav a:focus-visible {
   outline-offset: -3px;

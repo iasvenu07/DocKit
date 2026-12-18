@@ -181,7 +181,7 @@ export default forwardRef<PlacementHandle, Props>(function Placement(
       ];
       if (sign) {
         ctx.drawImage(pen.current!, ...rect);
-        ctx.strokeStyle = "#5547d8";
+        ctx.strokeStyle = "#10634e";
         ctx.setLineDash([8, 6]);
         ctx.lineWidth = 2;
         ctx.strokeRect(...rect);
