@@ -1,5 +1,7 @@
 # DocKit
 
+Created by [Venugopal](https://github.com/iasvenu07) · [MIT License](LICENSE)
+
 **[Installation and setup](INSTALL.md)** | [UI/UX case study](#uiux-case-study) | [Tool catalog](#available-tools) | [API](#api) | [Testing](TESTING.md)
 
 A React and FastAPI workbench for 43 PDF, Office, image and spreadsheet tools. No user accounts, payments or premium tiers. Forty tools run locally. The three optional PDF Intelligence tools send extracted text and request settings to OpenAI with your consent. Review build for local use. Do not expose it directly to the internet.
