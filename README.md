@@ -75,7 +75,7 @@ Use Python 3.12 in an activated virtual environment, Node 22.22 and Redis on loc
 
 ```sh
 uvicorn app.routes:app --no-access-log
-rq worker --logging-level WARNING
+rq worker --quiet --path .
 python -m app.workers.cleanup
 cd web && npm run dev
 ```
