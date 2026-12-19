@@ -269,6 +269,10 @@ footer,
   margin-top: 24px;
   gap: 22px;
 }
+footer .credit a {
+  color: var(--accent);
+  text-decoration: underline;
+}
 footer span {
   gap: 6px;
 }

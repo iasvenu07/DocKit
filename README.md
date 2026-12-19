@@ -241,6 +241,10 @@ Run `make lint`, `make test`, then `cd web && npm run e2e` with the Compose stac
 - Verified 24 Chromium tests in 1.4 minutes, covering document workflows, keyboard navigation and automated accessibility checks.
 - Measured five-run median processing times of 0.306 seconds for PDF merge, 0.484 seconds for split and 0.180 seconds for JPEG compression on two Windows logical CPUs.
 
+## License
+
+Copyright © 2026 Venugopal. DocKit is available under the [MIT License](LICENSE). Third-party libraries and bundled assets retain their respective licenses.
+
 ## Phase 5 file tree
 
 ```text
@@ -322,6 +326,7 @@ DocKit/
 ├── Dockerfile.converter
 ├── Dockerfile.worker
 ├── INSTALL.md
+├── LICENSE
 ├── Makefile
 ├── README.md
 ├── TESTING.md

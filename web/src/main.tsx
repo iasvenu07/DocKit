@@ -784,6 +784,7 @@ function Workspace({
           <Clock3 size={16} />
           Files expire after {l.ttl / 60} minutes
         </span>
+        <span className="credit">© 2026 <a href="https://github.com/iasvenu07" target="_blank" rel="noopener">Venugopal</a> · <a href="https://github.com/iasvenu07/DocKit/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
       </footer>
     </article>
   );
